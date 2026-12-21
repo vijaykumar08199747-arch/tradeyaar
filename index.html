@@ -1,1 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>TradeYaar | Your World. Your TradeYaar.</title>
+
+<meta name="description" content="Indian markets. Global currencies. Digital assets. Your world. Your TradeYaar.">
+
+<style>
+
+:root {
+    --blue: #0755ed;
+    --navy: #102640;
+    --muted: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg,
+        #ffffff 0%,
+        #f4f9ff 50%,
+        #e5f1ff 100%);
+    color: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Brand */
+
+header {
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.brand {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1.8px;
+    color: #102640;
+}
+
+.brand span {
+    color: #0755ed;
+}
+
+/* Hero */
+
+.hero {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px 25px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #527b9f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(32px, 5.5vw, 65px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.05em;
+}
+
+h1 span {
+    display: block;
+    background: linear-gradient(90deg,
+        #0645d8,
+        #1474ef,
+        #4196bc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.description {
+    max-width: 650px;
+    margin: 24px auto;
+    color: var(--muted);
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.8;
+}
+
+/* Single Button */
+
+.get-started {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    min-width: 220px;
+    padding: 18px 35px;
+    margin-top: 8px;
+    color: #ffffff;
+    background: linear-gradient(135deg,
+        #1674ff, #0344dc);
+    border: 1px solid #337dff;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(7,85,237,.22);
+    transition: .25s ease;
+}
+
+.get-started:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(7,85,237,.32);
+}
+
+.get-started:active {
+    transform: scale(.98);
+}
+
+.get-started:focus-visible {
+    outline: 3px solid #102640;
+    outline-offset: 5px;
+}
+
+/* Market Illustration */
+
+.visual {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    height: 280px;
+    margin: 35px auto 15px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 16px;
+    padding: 25px;
+    isolation: isolate;
+}
+
+.visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse,
+        rgba(116,180,255,.23),
+        transparent 70%);
+    z-index: -1;
+}
+
+.visual::after {
+    content: "";
+    position: absolute;
+    bottom: 12px;
+    width: 90%;
+    height: 25px;
+    background: #b6d6f5;
+    filter: blur(20px);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.tower {
+    position: relative;
+    width: 65px;
+    border-radius: 8px 8px 2px 2px;
+    background: linear-gradient(
+        110deg,
+        #d9ecff,
+        #87baff 50%,
+        #2875d8);
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 8px 10px 20px rgba(45,104,176,.12);
+    overflow: hidden;
+    animation: rise 1.3s ease both;
+}
+
+.tower::before {
+    content: "";
+    position: absolute;
+    inset: 12px 8px;
+    background: repeating-linear-gradient(
+        180deg,
+        rgba(255,255,255,.65) 0px,
+        rgba(255,255,255,.65) 3px,
+        transparent 3px,
+        transparent 14px);
+}
+
+.tower:nth-child(1) {
+    height: 95px;
+    animation-delay: .1s;
+}
+
+.tower:nth-child(2) {
+    height: 145px;
+    animation-delay: .2s;
+}
+
+.tower:nth-child(3) {
+    height: 205px;
+    animation-delay: .3s;
+}
+
+.tower:nth-child(4) {
+    height: 165px;
+    animation-delay: .4s;
+}
+
+.tower:nth-child(5) {
+    height: 245px;
+    animation-delay: .5s;
+}
+
+.tower:nth-child(6) {
+    height: 180px;
+    animation-delay: .6s;
+}
+
+.tower:nth-child(7) {
+    height: 120px;
+    animation-delay: .7s;
+}
+
+.chart {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.chart-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 3s ease forwards;
+}
+
+/* Market Cards */
+
+.markets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+.market-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    text-align: left;
+    background: rgba(255,255,255,.9);
+    border: 1px solid #d4e2f0;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(30,70,120,.04);
+}
+
+.icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #eaf1ff;
+    color: var(--blue);
+    border-radius: 11px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.market-card h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.market-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 11px;
+    color: #75859a;
+    line-height: 1.9;
+}
+
+.footer-brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+/* Animations */
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 650px) {
+
+    header {
+        padding: 22px 15px;
+    }
+
+    .brand {
+        font-size: 27px;
+    }
+
+    .hero {
+        padding: 30px 20px 10px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    h1 {
+        font-size: clamp(28px, 6.5vw, 40px);
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .get-started {
+        min-width: 200px;
+        font-size: 16px;
+        padding: 16px 30px;
+    }
+
+    .visual {
+        height: 240px;
+        gap: 8px;
+        padding: 20px 8px;
+    }
+
+    .tower {
+        width: 12%;
+        max-height: 195px;
+    }
+
+    .markets {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .market-card {
+        padding: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .chart-line {
+        stroke-dashoffset: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        TRADE<span>YAAR</span>
+    </div>
+</header>
+
+<main class="hero">
+
+    <p class="eyebrow">
+        A WORLD THAT NEVER STANDS STILL
+    </p>
+
+    <h1>
+        A skyline of possibilities.
+        <span>Your world. Your TradeYaar.</span>
+    </h1>
+
+    <p class="description">
+        Indian markets. Global currencies. Digital assets.
+        <br>
+        A connected skyline for your next perspective.
+    </p>
+
+    <!-- Single Get Started Button -->
+
+    <a href="https://tradeyaar.live/" class="get-started">
+        Get Started
+        <span aria-hidden="true">→</span>
+    </a>
+
+    <!-- CSS Skyline Illustration -->
+
+    <div class="visual" aria-hidden="true">
+
+        <div class="tower"></div>
+        <div class="tower"></div>
+        <div class="tower"></div>
+        <div class="tower"></div>
+        <div class="tower"></div>
+        <div class="tower"></div>
+        <div class="tower"></div>
+
+        <svg class="chart"
+             viewBox="0 0 650 280"
+             preserveAspectRatio="none">
+
+            <path
+                class="chart-line"
+                d="M20 220
+                   L90 180
+                   L140 195
+                   L210 120
+                   L270 150
+                   L340 80
+                   L400 110
+                   L470 45
+                   L530 70
+                   L620 15"
+                fill="none"
+                stroke="#0755ed"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+
+        </svg>
+
+    </div>
+
+    <!-- Market Categories -->
+
+    <section class="markets" aria-label="Market categories">
+
+        <div class="market-card">
+            <div class="icon">IN</div>
+            <div>
+                <h3>Indian markets</h3>
+                <p>Your home-market perspective</p>
+            </div>
+        </div>
+
+        <div class="market-card">
+            <div class="icon">$</div>
+            <div>
+                <h3>Global currencies</h3>
+                <p>A world of connected markets</p>
+            </div>
+        </div>
+
+        <div class="market-card">
+            <div class="icon">₿</div>
+            <div>
+                <h3>Digital assets</h3>
+                <p>Explore the digital frontier</p>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p class="footer-brand">
+        Trading Ka Apna Yaar.
+    </p>
+
+    <p>© 2026 TradeYaar. All rights reserved.</p>
+
+    <p>Trading involves financial risk.</p>
+
+</footer>
+
+</body>
+</html>
